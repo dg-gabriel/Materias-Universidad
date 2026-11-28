@@ -1,1 +1,1 @@
-Stash de todo el codigo/documentación de algunas materias de la carrera de Computación en FACYT - Universidad de Carabobo
+Stash donde subo el codigo/documentación de algunas materias de la carrera de Computación en FACYT - Universidad de Carabobo. Hasta los momentos contiene solo tareas ejercicios y material usado en Arquitectura del Computador, Algoritmos II, Programacion II, los proyectos los importantes de cada materia son subidos en su propio repo aparte.
