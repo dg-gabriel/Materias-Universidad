@@ -1,0 +1,113 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1.7cm]{geometry}
+\usepackage{multicol}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usepackage{array}
+\usepackage{amsmath}
+
+\setlength{\parindent}{0pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{Hoja Referencia MIPS32}}\\[4pt]
+    {\small Arquitectura del Computador}
+\end{center}
+
+\begin{multicols}{2}
+
+\section{Instrucciones Aritméticas}
+\begin{tabular}{ll}
+add \$d, \$s, \$t & \$d = \$s + \$t \\
+addi \$t, \$s, imm & \$t = \$s + imm \\
+sub \$d, \$s, \$t & \$d = \$s - \$t \\
+mult \$s, \$t & Hi:Lo = \$s * \$t \\
+div \$s, \$t & Hi = mod, Lo = cociente \\
+mfhi \$d & \$d = Hi \\
+mflo \$d & \$d = Lo \\
+\end{tabular}
+
+\section{Lógicas}
+\begin{tabular}{ll}
+and \$d, \$s, \$t & AND bit a bit \\
+andi \$t, \$s, imm & AND inmediato \\
+or \$d, \$s, \$t & OR bit a bit \\
+ori \$t, \$s, imm & OR inmediato \\
+xor \$d, \$s, \$t & XOR bit a bit \\
+nor \$d, \$s, \$t & NOR bit a bit \\
+sll \$d, \$t, shamt & shift left lógico \\
+srl \$d, \$t, shamt & shift right lógico \\
+\end{tabular}
+
+\section{Comparación / Set}
+\begin{tabular}{ll}
+slt \$d, \$s, \$t & if \$s < \$t → 1 else 0 \\
+slti \$t, \$s, imm & comparación inmediata \\
+\end{tabular}
+
+\section{Acceso a Memoria}
+\begin{tabular}{ll}
+lw \$t, offset(\$s) & carga word \\
+sw \$t, offset(\$s) & guarda word \\
+lb \$t, offset(\$s) & carga byte \\
+sb \$t, offset(\$s) & guarda byte \\
+la \$t, label & carga dirección \\
+\end{tabular}
+
+\section{Saltos y Control de Flujo}
+\begin{tabular}{ll}
+beq \$s, \$t, label & branch si igual \\
+bne \$s, \$t, label & branch si distinto \\
+j label & salto incondicional \\
+jr \$ra & regresar de función \\
+jal label & llamada a procedimiento \\
+\end{tabular}
+
+\section{Pseudoinstrucciones}
+\begin{tabular}{ll}
+li \$t, imm & carga inmediato \\
+move \$d, \$s & copia registro \\
+blt \$s, \$t, L & if \$s < \$t branch \\
+bgt \$s, \$t, L & if \$s > \$t branch \\
+ble \$s, \$t, L & menor o igual \\
+bge \$s, \$t, L & mayor o igual \\
+\end{tabular}
+
+\section{Formatos de Instrucción}
+
+\textbf{Tipo R}\\
+\begin{tabular}{cccccc}
+op & rs & rt & rd & shamt & funct \\
+0-5 & 6-10 & 11-15 & 16-20 & 21-25 & 26-31 \\
+\end{tabular}
+
+\textbf{Tipo I}\\
+\begin{tabular}{ccc}
+op & rs & inmediato \\
+0-5 & 6-10 & 11-31 \\
+\end{tabular}
+
+\textbf{Tipo J}\\
+\begin{tabular}{cc}
+op & dirección \\
+0-5 & 6-31 \\
+\end{tabular}
+
+\section{Registros MIPS}
+\begin{tabular}{ll}
+\$zero & 0 constante \\
+\$v0-\$v1 & valores de retorno \\
+\$a0-\$a3 & argumentos \\
+\$t0-\$t9 & temporales \\
+\$s0-\$s7 & salvados \\
+\$gp & global pointer \\
+\$sp & stack pointer \\
+\$fp & frame pointer \\
+\$ra & dirección de retorno \\
+\end{tabular}
+
+\end{multicols}
+
+\end{document}
