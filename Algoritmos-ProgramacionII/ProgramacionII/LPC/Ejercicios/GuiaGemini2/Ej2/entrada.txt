@@ -1,1 +1,0 @@
-{ADD,Alpha}*&*{ADD,Beta}**{UNDO}{ADD,Gamma}{UNDO}{REDO}
